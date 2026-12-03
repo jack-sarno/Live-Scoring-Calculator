@@ -2,7 +2,7 @@ from drafter import *
 from bakery import assert_equal
 from dataclasses import dataclass
 
-#hide_debug_information()
+hide_debug_information()
 set_website_title("Live Scoring Calculator")
 set_site_information(author= "Jack Sarno",
                      description="Allows figure skating coachs to score practice programs live",
@@ -644,8 +644,8 @@ def go_to_jumps(state: State) -> Page:
              "Rotations:", SelectBox("rotations", ["0", "1", "2", "3", "4"], "0"),
              "Type:", SelectBox("name", ["S", "T", "Lo", "F", "Lz", "A", "Eu", "Wz"], "S"),
              "Bonus:", SelectBox("bonus", ["No bonus", "x"], "No bonus"), "\n",
-             Button("Add", "add_jump"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -675,10 +675,8 @@ assert_equal(go_to_jumps(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, fa
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: ',
     ]))
 
@@ -703,8 +701,8 @@ def go_to_spins(state: State) -> Page:
              Button("Jumps", "go_to_jumps"), Button("Steps", "go_to_steps"), "\n",
              "Spin Type:", SelectBox("variation", ["CSp", "ChSp", "CoSp", "LSp", "SSp", "USp"], "CSp"), "\n",
              CheckBox("flying"), "Flying ", CheckBox("change"), "Change Foot", "\n",
-             Button("Add", "add_spin"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -729,8 +727,8 @@ def go_to_steps(state: State) -> Page:
              Header("Steps"), "\n",
              Button("Jumps", "go_to_jumps"), Button("Spins", "go_to_spins"), "\n",
              "Step Type:", SelectBox("variation", ["StSq", "ChSq", "ChSt"], "StSq"), "\n",
-             Button("Add", "add_step"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -760,8 +758,8 @@ def go_to_2jump(state: State) -> Page:
              "2nd Jump Rotations:", SelectBox("rotations2", ["0", "1", "2", "3", "4"], "0"),
              "2nd Jump Type:", SelectBox("name2", ["S", "T", "Lo", "F", "Lz", "A", "Eu", "Wz"], "S"),
              "Bonus:", SelectBox("bonus", ["No bonus", "x"], "No bonus"), "\n",
-             Button("Add", "add_2jump"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -795,10 +793,8 @@ assert_equal(go_to_2jump(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, fa
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_2jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: ',
     ]))
 
@@ -830,8 +826,8 @@ def go_to_3jump(state: State) -> Page:
              "3rd Jump Rotations:", SelectBox("rotations3", ["0", "1", "2", "3", "4"], "0"),
              "3rd Jump Type:", SelectBox("name3", ["S", "T", "Lo", "F", "Lz", "A", "Eu", "Wz"], "S"),
              "Bonus:", SelectBox("bonus", ["No bonus", "x"], "No bonus"), "\n",
-             Button("Add", "add_3jump"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -870,10 +866,8 @@ assert_equal(go_to_3jump(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, fa
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_3jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: ',
     ]))
 
@@ -907,8 +901,8 @@ def go_to_4jump(state: State) -> Page:
              "4th Jump Rotations:", SelectBox("rotations4", ["0", "1", "2", "3", "4"], "0"),
              "4th Jump Type:", SelectBox("name4", ["S", "T", "Lo", "F", "Lz", "A", "Eu", "Wz"], "S"),
              "Bonus:", SelectBox("bonus", ["No bonus", "x"], "No bonus"), "\n",
-             Button("Add", "add_4jump"), "\n",
-             Button("Finish", "go_to_next_element"), "\n",
+             Button("Add", "add_jump"), "(Put in a new element)", "\n",
+             Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
              "List of elements so far: " + state.list_str
          ],
     )
@@ -951,10 +945,8 @@ assert_equal(go_to_4jump(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, fa
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_4jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: ',
     ]))
     
@@ -1261,10 +1253,8 @@ assert_equal(add_jump(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, falls
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S',
     ]))
 
@@ -1325,10 +1315,8 @@ assert_equal(add_2jump(State(elements=[], element_num=-1, tes=0.0, pcs=0.0, fall
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S+1Lox',
     ]))
 
@@ -1397,10 +1385,8 @@ assert_equal(add_3jump(State(elements=[Element(num='1+1', type='jump', name='S+L
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S+1Lox, 1S+1Eu+1F',
     ]))
 
@@ -1476,10 +1462,8 @@ assert_equal(add_4jump(State(elements=[Element(num='1+1', type='jump', name='S+L
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S+1Lox, 1S+1Eu+1F, 3A+1Eu+3S+2Ax',
     ]))
 
@@ -1579,10 +1563,8 @@ assert_equal(add_spin(State(elements=[Element(num='1+1', type='jump', name='S+Lo
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S+1Lox, 1S+1Eu+1F, 3A+1Eu+3S+2Ax, FSSp',
     ]))
         
@@ -1645,10 +1627,8 @@ assert_equal(add_step(State(elements=[Element(num='1', type='jump', name='S', ex
         'Bonus:',
         SelectBox('bonus', ['No bonus', 'x'], 'No bonus'),
         '\n',
-        Button('Add', 'add_jump'),
-        '\n',
-        Button('Finish', 'go_to_next_element'),
-        '\n',
+        Button("Add", "add_jump"), "(Put in a new element)", "\n",
+        Button("Finish", "go_to_next_element"), "(Stop entering elements and start live scoring)", "\n",
         'List of elements so far: 1S, StSq',
     ]))
 
