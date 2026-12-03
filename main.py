@@ -2,7 +2,7 @@ from drafter import *
 from bakery import assert_equal
 from dataclasses import dataclass
 
-hide_debug_information()
+#hide_debug_information()
 set_website_title("Live Scoring Calculator")
 set_site_information(author= "Jack Sarno",
                      description="Allows figure skating coachs to score practice programs live",
